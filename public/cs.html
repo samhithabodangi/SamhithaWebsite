@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Computer Science</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/x-icon" href="Images/2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link
+	href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz@6..12&family=Qwitcher+Grypen:wght@700&display=swap"
+	rel="stylesheet">
+<link
+	href="https://fonts.googleapis.com/css2?family=Caudex&family=Nunito+Sans:opsz@6..12&family=Qwitcher+Grypen:wght@700&display=swap"
+	rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" >
+</head>
+<body class="cs-body">
+
+	<!--Responsive navbar is from youtube video: https://www.youtube.com/watch?v=GdrbE-s5DgQ-->
+	<header>
+		<img src="Images/finallogo.png" id="logo" alt="Samhitha Bodangi">
+		<nav class="navbar">
+			<ul class="links">
+				<li class="underline-hover-effect"><a href="index.html">Home</a></li>
+				<li class="underline-hover-effect"><a href="about.html">About</a></li>
+				<li class="underline-hover-effect"><a href="cs.html">Computer Science</a></li>
+				<li class="underline-hover-effect"><a href="hum.html">Humanities</a></li>
+				<li class="underline-hover-effect"><a href="spanish.html">Spanish</a></li>
+				<li class="underline-hover-effect"><a href="math.html">Math</a></li>
+				<li class="underline-hover-effect"><a href="physcis.html">Physics</a></li>
+				<li class="underline-hover-effect"><a href="stem1.html">STEM I</a></li>
+				<li class="underline-hover-effect"><a href="stem2.html">STEM II</a></li>
+			</ul>
+			<div class="toggle_btn">
+				<i class="fa-solid fa-bars"></i>
+			</div>
+		</nav>
+
+		<ul class="dropdown_menu ">
+			<li class="underline-hover-effect"><a href="index.html">Home</a></li>
+			<li class="underline-hover-effect"><a href="about.html">About</a></li>
+			<li class="underline-hover-effect"><a href="cs.html">Computer Science</a></li>
+			<li class="underline-hover-effect"><a href="hum.html">Humanities</a></li>
+			<li class="underline-hover-effect"><a href="spanish.html">Spanish</a></li>
+			<li class="underline-hover-effect"><a href="math.html">Math</a></li>
+			<li class="underline-hover-effect"><a href="physcis.html">Physics</a></li>
+			<li class="underline-hover-effect"><a href="stem1.html">STEM I</a></li>
+			<li class="underline-hover-effect"><a href="stem2.html">STEM II</a></li>
+		</ul>
+	</header>
+	
+	<script>
+		const toggleBtn = document.querySelector('.toggle_btn')
+		const toggleBtnIcon = document.querySelector('.toggle_btn i')
+		const dropDownMenu = document.querySelector('.dropdown_menu')
+
+		toggleBtn.onclick = function () {
+			dropDownMenu.classList.toggle('open')
+			const isOpen = dropDownMenu.classList.contains('open')
+
+			toggleBtnIcon.classList = isOpen
+				? 'fa-solid fa-xmark'
+				: 'fa-solid fa-bars'
+		}
+	</script>
+
+	<!--js script for scroll animation is from youtube video: https://www.youtube.com/watch?v=VplDlwLTR50&t=494s-->
+	<script>
+		window.addEventListener('scroll', reveal);
+
+		function reveal(){
+			var reveals = document.querySelectorAll('.reveal')
+
+			for(var i = 0; i < reveals.length; i++) {
+
+				var windowheight = window.innerHeight;
+				var revealtop = reveals[i].getBoundingClientRect().top;
+				var revealpoint = 250;
+
+				if ( revealtop < windowheight - revealpoint) {
+					reveals[i].classList.add('active');
+				}
+				else{
+					revelas[i].classList.remove('active');
+				}
+			}
+		}
+	</script>
+
+	<div class="container">
+		<div class="content">
+		  <h1 class="welcome-cs">Computer Science</h1>
+		  <h2 class="sign">~ Mrs. Taricco</h2>
+		  <p class="subj-desc">Computer science follows the AP Computer Science curriculum with learning the Java programming language. However, 
+			we also do many additional projects independent of the AP course which allows us to learn other programming languages such as HTML and 
+			CSS. In the end, we learn to write effective programs, develop new applications that benefit society, and design effective interfaces 
+			between the computer and humans. Scroll down to read about some projects and assignments I have completed through this course.</p>
+		</div>
+		<div class="image">
+		  <img src="Images/3.png" class="hum-img" alt="cs">
+		</div>
+	</div>
+
+	<div class="assign reveal">
+		<iframe src="Docs/LineArt.pdf" style="border: none; width: 100%; height: 405px;" class="one"></iframe>
+		<div class="assign-content right">
+			<h1 class="assign-title first">The Line Art Graphic</h1>
+			<p class="assign-desc">The Line Art Graphic uses Java Applet to create a picture for the program. The goal was to create a rectangle 
+				with many lines that look curved (on the last page of the PDF). All of the lines are straight lines, but the illusion of 
+				so many lines close together makes the lines look curved. </p>
+
+			<p class="assign-desc">It would be tedious to draw each line individually, which is why I used 
+				iteration loops to draw the lines automatically. This program forced me to plan out the logic before coding. Especially 
+				with longer, more complex coding projects, I learned important coding problem-solving techniques. </p>
+		</div>
+	</div>
+
+	<div class="assign reveal">
+		<div class="assign-content left" >
+			<h1 class="assign-title">Sieve of Eratosthenes</h1>
+			<p class="assign-desc">The Sieve of Eratosthenes is an algorithm for finding all prime numbers up to a specific 
+				limit. It does so by iteratively marking composite multiples of primes. Two methods were created, one that creates a static array of 
+				primes, and one that displays the 
+				primes in a four-digit format. Below is a simple simulation of the Java code. Enter a number and press the button to see the 
+				Sieve of Eratosthenes in action! </p>
+
+			<input type="number" id="upperBound" placeholder="Enter the primes upper bound ===>>" required class="form2">
+			<button class="button2" onclick="findPrimes()">Find Primes</button>
+			<textarea id="result" rows="5" cols="50" readonly style="resize: none;"></textarea>
+
+			<!--Simplified Java code and converted to js using article as guide: https://www.stratacode.com/articles/javaToJavascript.html-->
+			<script>
+				function findPrimes() {
+					var upperBound = document.getElementById('upperBound').value;
+					var primes = [];
+					
+					for (var i = 2; i < upperBound; i++) {
+						var isPrime = true;
+						
+						for (var j = 2; j <= Math.sqrt(i); j++) {
+						if (i % j === 0) {
+							isPrime = false;
+							break;
+						}
+						}
+		
+						if (isPrime) {
+						primes.push(i);
+						}
+					}
+					
+					document.getElementById('result').value = primes.join(', ');
+				}
+			  </script>
+
+		</div>
+			<iframe src="Docs/Sieve.pdf" style="border: none; width: 100%; height: 500px;" ></iframe>
+	</div>
+
+	<div class="hackstreet-line">
+		<div style="width: 90vw;">
+			<hr>
+			<div class="support-text">
+				<h1 style="text-align: center;" class="at-title">Apps For Good: HackStreet</h1>
+			</div>
+		</div>
+	</div>
+
+	<div class="assign reveal">
+		<div class="assign-content">
+			<h1 class="assign-title first">Problem and Target Audience</h1>
+			<p class="assign-desc">Major life transitions can be challenging for many groups of people such as young adults trying to live on 
+				their own, new immigrant families, and older adults trying to live independently. Current real estate websites only provide 
+				housing options based on minimal criteria such as location, budget, bedroom, and bathroom needs. However, no product effectively 
+				provides housing options based on other criteria such as proximity to public transportation, schools, shopping centers, and more. </p>
+		</div>
+		<div class="assign-content right">
+			<h1 class="assign-title">Our Solution</h1>
+			<p class="assign-desc">The proposed application would be able to filter homes based on criteria that the user 
+				views as significant. The user would be able to select their desired zip code and whether specific places such as 
+				hospitals, or grocery stores are important to them. Additionally, a resource page would include multiple modules to teach
+				first-time buyers important financial terms and definitions. This application hopes to increase
+				financial literacy and increase confidence before purchasing a new home.
+				</p>
+		</div>
+	</div>
+
+	<div class="assign reveal">
+		<div class="assign-content left">
+			<h1 class="assign-title">Initial Brainstorming</h1>
+			<p class="assign-desc">After analyzing the current market, it was clear that major real estate platforms lack advanced search filters 
+				that can help users not just learn about the house, but also the community of the house. Current products such as Zillow and 
+				Redfin provide up-to-date listings and access to real estate agents but do not provide information on the community of the house.</p>
+
+			<p class="assign-desc">Additionally,  many real estate websites lack robust decision-making tools to help users determine which 
+				home best meets their needs. We found that there is no feature on current real estate websites that allows users to create 
+				decision matrixes based on their most important criteria to decide which house to buy.</p>
+		</div>
+			<iframe src="Docs\StatementofGoals.pdf" class="grant"></iframe>
+	</div>
+
+	<div class="pics" style="margin-top: -4rem;">
+			<div class="reveal pics-div">
+				<div class="pic-img">
+					<img src="Images\hackstreetmain.png" class="prototype">
+				</div>
+
+				<div class="pic-img">
+					<img src="Images\hackstreetdetail.png" class="prototype" >
+				</div>
+			</div>
+		</div>
+
+		<div class="reveal results">
+			<div class="discussion">
+				<h1 style="text-align: center;">Minimum Viable Product</h1>
+				<div style="margin: 4rem;">
+					<p style="font-size: 20px;">The proposed application attempts to increase personalization during the home-finding process. 
+						When developing Hackstreet, <a href="http://users.wpi.edu/~pyadav/" > Palak,</a> <a href="http://users.wpi.edu/~msmith7/"> Matthew,</a> and I made sure to keep our market analysis in mind when deciding vital features 
+						for our app. The application can display and filter homes based on criteria that the user defines as significant in 
+						buying a home. The user can select their desired zip code and distances to specific places such as hospitals, grocery 
+						stores, or other infrastructures that are important to them. The user can learn more information about each house such 
+						as nearest school ratings, walk score, public transportation availability, and more by selecting each house. Additionally,  
+						the web application includes a resource page that holds multiple modules to teach first-time buyers important financial 
+						terms and definitions. Buying a home is a significant financial undertaking, and users must be confident and informed 
+						before closing a deal. After favoriting multiple houses, the user can enter weights for each criterion, and the application 
+						will sort and provide a list of the objectively best houses for the user and their needs. Ultimately, this application 
+						hopes to increase financial literacy and buyer confidence before purchasing a new home.
+					</p>
+				</div>
+			</div>
+		</div>
+
+	<div class="reveal center">
+		<div>
+			<h1 style="text-align: center; margin: 2rem;">App For Goods Fair Poster</h1>
+			<iframe src="Docs\HackStreet.pdf" style="border: none; width: 80vw; height: 125vh; margin-bottom: 4rem;"></iframe>
+		</div>
+	</div>
+
+	<!--footer is from previous coding project (linked in github)-->
+	<footer style="bottom: 0;">
+		<p class="contact">Feel free to contact me at <a href="mailto:sbodangi@wpi.edu">sbodangi@wpi.edu</a></p>
+		<div class="promo">
+			<a href="https://www.linkedin.com/in/samhitha-bodangi-66a468261/" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+			<a href="https://github.com/samhithabodangi" target="_blank"><i class="fa-brands fa-github"></i></a>
+		</div>
+	</footer>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Physics</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/x-icon" href="Images/2.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link
+	href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz@6..12&family=Qwitcher+Grypen:wght@700&display=swap"
+	rel="stylesheet">
+<link
+	href="https://fonts.googleapis.com/css2?family=Caudex&family=Nunito+Sans:opsz@6..12&family=Qwitcher+Grypen:wght@700&display=swap"
+	rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" >
+<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+
+<script type="text/javascript">
+	google.charts.load('current', { packages: ['corechart'] });
+	google.charts.setOnLoadCallback(() => { window.googleChartsLoaded = true; });
+
+	function simulateSpringMass() {
+		const mass = parseFloat(document.getElementById('mass').value);
+		const stretchCm = parseFloat(document.getElementById('stretch').value);
+		const springConstant = parseFloat(document.getElementById('constant').value);
+
+		if (isNaN(mass) || isNaN(stretchCm) || isNaN(springConstant) || mass <= 0 || springConstant <= 0) {
+			alert('Please enter valid positive numbers for all inputs.');
+			return;
+		}
+
+		const initialStretch = stretchCm / 100; 
+		const data = simulate(mass, springConstant, initialStretch);
+		renderChart(data);
+	}
+
+	function simulate(m, k, x) {
+		const dataPoints = [];
+		const eExpDen = (-20 * Math.PI * Math.sqrt(m / k)) / (Math.log(0.37));
+
+		for (let t = 0.0; t <= 100.0; t += 0.1) {
+			const y = x * (Math.exp(-t / eExpDen)) * Math.sin(Math.sqrt(k / m) * t);
+			dataPoints.push([t, y]);
+		}
+
+		return dataPoints;
+	}
+
+	function renderChart(data) {
+		
+		const dataTable = new google.visualization.DataTable();
+		dataTable.addColumn('number', 'Time (s)');
+		dataTable.addColumn('number', 'Position (m)');
+
+		dataTable.addRows(data);
+
+		const options = {
+			title: 'Position vs Time',
+			hAxis: { title: 'Time (s)' },
+			vAxis: { title: 'Position (m)' },
+			legend: 'none'
+		};
+
+		const chartDiv = document.getElementById('positionTimeChart');
+		chartDiv.style.display = 'block'; 
+
+		const chart = new google.visualization.LineChart(chartDiv);
+		chart.draw(dataTable, options);
+	}
+</script>
+</head>
+<body class="cs-body">
+
+	<!--Responsive navbar is from youtube video: https://www.youtube.com/watch?v=GdrbE-s5DgQ-->
+	<header>
+		<img src="Images/finallogo.png" id="logo" alt="Samhitha Bodangi">
+		<nav class="navbar">
+			<ul class="links">
+				<li class="underline-hover-effect"><a href="index.html">Home</a></li>
+				<li class="underline-hover-effect"><a href="about.html">About</a></li>
+				<li class="underline-hover-effect"><a href="cs.html">Computer Science</a></li>
+				<li class="underline-hover-effect"><a href="hum.html">Humanities</a></li>
+				<li class="underline-hover-effect"><a href="spanish.html">Spanish</a></li>
+				<li class="underline-hover-effect"><a href="math.html">Math</a></li>
+				<li class="underline-hover-effect"><a href="physcis.html">Physics</a></li>
+				<li class="underline-hover-effect"><a href="stem1.html">STEM I</a></li>
+				<li class="underline-hover-effect"><a href="stem2.html">STEM II</a></li>
+			</ul>
+			<div class="toggle_btn">
+				<i class="fa-solid fa-bars"></i>
+			</div>
+		</nav>
+
+		<ul class="dropdown_menu ">
+			<li class="underline-hover-effect"><a href="index.html">Home</a></li>
+			<li class="underline-hover-effect"><a href="about.html">About</a></li>
+			<li class="underline-hover-effect"><a href="cs.html">Computer Science</a></li>
+			<li class="underline-hover-effect"><a href="hum.html">Humanities</a></li>
+			<li class="underline-hover-effect"><a href="spanish.html">Spanish</a></li>
+			<li class="underline-hover-effect"><a href="math.html">Math</a></li>
+			<li class="underline-hover-effect"><a href="physcis.html">Physics</a></li>
+			<li class="underline-hover-effect"><a href="stem1.html">STEM I</a></li>
+			<li class="underline-hover-effect"><a href="stem2.html">STEM II</a></li>
+		</ul>
+	</header>
+	
+	<script>
+		const toggleBtn = document.querySelector('.toggle_btn')
+		const toggleBtnIcon = document.querySelector('.toggle_btn i')
+		const dropDownMenu = document.querySelector('.dropdown_menu')
+
+		toggleBtn.onclick = function () {
+			dropDownMenu.classList.toggle('open')
+			const isOpen = dropDownMenu.classList.contains('open')
+
+			toggleBtnIcon.classList = isOpen
+				? 'fa-solid fa-xmark'
+				: 'fa-solid fa-bars'
+		}
+	</script>
+
+	<!--js script for scroll animation is from youtube video: https://www.youtube.com/watch?v=VplDlwLTR50&t=494s-->
+	<script >
+		window.addEventListener('scroll', reveal);
+
+		function reveal(){
+			var reveals = document.querySelectorAll('.reveal')
+
+			for(var i = 0; i < reveals.length; i++) {
+
+				var windowheight = window.innerHeight;
+				var revealtop = reveals[i].getBoundingClientRect().top;
+				var revealpoint = 250;
+
+				if ( revealtop < windowheight - revealpoint) {
+					reveals[i].classList.add('active');
+				}
+				else{
+					revelas[i].classList.remove('active');
+				}
+			}
+		}
+	</script>
+
+	<div class="container">
+		<div class="content">
+		  <h1 class="welcome">Physics</h1>
+		  <h2 class="sign">~ Mrs. Chase</h2>
+		  <p class="subj-desc">Physics allows us to learn about the physical world while developing our problem-solving skills. This 
+			course covers in-depth topics from different AP Physics courses. From kinematics to circular motion, we learn to use algebra 
+			and calculus methods to solve problems. Even though this course uses many math concepts, we learn a 
+			lot about the connection between physics and real-world observations. Scroll down to read about some projects and assignments I have 
+			completed through this course.</p>
+		</div>
+		<div class="image">
+		  <img src="Images/22.png" class="hum-img" alt="physics">
+		</div>
+	</div>
+
+	<div class="assign reveal">
+		<iframe src="Docs/Dynamics_Lab.pdf" style="border: none; width: 100%; height: 500px;" class="one"></iframe>
+		<div class="assign-content right">
+			<h1 class="assign-title first">Dynamics Lab</h1>
+			<p class="assign-desc">The dynamics unit is concerned with the motion of material objects with the physical factors that affect them 
+				such as force, gravity, and energy. This unit heavily revolves around Newton’s second law, which states that the net force acting 
+				on an object is equal to mass times the acceleration of an object. Using the formulas and concepts we learned, we were able to 
+				plan, execute, and test our own experiment.</p>
+
+			<p class="assign-desc"><u><a href="https://users.wpi.edu/~kreid2/">Kiera</a></u>, <u><a href="https://users.wpi.edu/~aderosa/index.html">Antony</a></u>, and I chose to look at elevator dynamics. Elevators accelerate and decelerate before stopping 
+				on the desired floor. However, we wanted to analyze the exact path of the elevator and calculate the acceleration at different 
+				points. Read the lab report for a detailed procedure and analysis!</p>
+		</div>
+	</div>
+
+	<div class="assign reveal">
+		<div class="assign-content left">
+			<h1 class="assign-title">Physics Simulation</h1>
+			<p class="assign-desc">At the end of the year, we created physics simulation models. The simulation takes user input and creates a data 
+				table that describes the simulation results. I used Java to code a simulation of a damped vertical spring-mass system. </p>
+
+			<p class="assign-desc">I combined different physics expressions and concepts to create a final equation that models the simulation. The 
+				user inputs the mass of the block, the initial stretch distance, and the spring constant and gets a table of data of the mass’s position 
+				vs. time. Enter values for each input and see a graph of the simulation in action!</p>
+
+			
+	<!--Creating graph in html inspired b: https://www.youtube.com/watch?v=-DQP4fpmJpc-->
+			<div class="physicsSim">
+				<input type="number" id="mass" placeholder="Mass (kg)" required class="form3" style="width: 20%">
+				<input type="number" id="stretch" placeholder="Initial Stretch (cm)" required class="form3" style="width: 28%">
+				<input type="number" id="constant" placeholder="Spring Constant (N/m)" required class="form3" style="width: 32%">
+				<button class="form3 physicsButton" onclick="simulateSpringMass()">Enter</button>
+			</div>
+		</div>
+			<iframe src="Docs\PhysicsSimulation.pdf" style="border: none; width: 100%; height: 500px;"></iframe>
+	</div>
+
+	<div id="positionTimeChart"></div>
+
+	<!--footer is from pervious coding project (linked in github)-->
+	<footer>
+		<p class="contact">Feel free to contact me at <a href="mailto:sbodangi@wpi.edu">sbodangi@wpi.edu</a></p>
+		<div class="promo">
+			<a href="https://www.linkedin.com/in/samhitha-bodangi-66a468261/" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+			<a href="https://github.com/samhithabodangi" target="_blank"><i class="fa-brands fa-github"></i></a>
+		</div>
+	</footer>
+</body>
+</html>

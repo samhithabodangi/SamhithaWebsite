@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>STEM I Subpage</title>
+        <link rel="stylesheet" href="style.css">
+        <link rel="icon" type="image/x-icon" href="Images/2.png">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz@6..12&family=Qwitcher+Grypen:wght@700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Caudex&family=Nunito+Sans:opsz@6..12&family=Qwitcher+Grypen:wght@700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" >
+    </head>
+    <body class="cs-body">
+
+        <!--Responsive navbar is from youtube video: https://www.youtube.com/watch?v=GdrbE-s5DgQ-->
+        <header>
+            <img src="Images/finallogo.png" id="logo" alt="Samhitha Bodangi">
+            <nav class="navbar">
+                <ul class="links">
+                    <li class="underline-hover-effect"><a href="index.html">Home</a></li>
+                    <li class="underline-hover-effect"><a href="about.html">About</a></li>
+                    <li class="underline-hover-effect"><a href="cs.html">Computer Science</a></li>
+                    <li class="underline-hover-effect"><a href="hum.html">Humanities</a></li>
+                    <li class="underline-hover-effect"><a href="spanish.html">Spanish</a></li>
+                    <li class="underline-hover-effect"><a href="math.html">Math</a></li>
+                    <li class="underline-hover-effect"><a href="physcis.html">Physics</a></li>
+                    <li class="underline-hover-effect"><a href="stem1.html">STEM I</a></li>
+                    <li class="underline-hover-effect"><a href="stem2.html">STEM II</a></li>
+                </ul>
+                <div class="toggle_btn">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+            </nav>
+
+            <ul class="dropdown_menu ">
+                <li class="underline-hover-effect"><a href="index.html">Home</a></li>
+                <li class="underline-hover-effect"><a href="about.html">About</a></li>
+                <li class="underline-hover-effect"><a href="cs.html">Computer Science</a></li>
+                <li class="underline-hover-effect"><a href="hum.html">Humanities</a></li>
+                <li class="underline-hover-effect"><a href="spanish.html">Spanish</a></li>
+                <li class="underline-hover-effect"><a href="math.html">Math</a></li>
+                <li class="underline-hover-effect"><a href="physcis.html">Physics</a></li>
+                <li class="underline-hover-effect"><a href="stem1.html">STEM I</a></li>
+                <li class="underline-hover-effect"><a href="stem2.html">STEM II</a></li>
+            </ul>
+        </header>
+        
+        <script>
+            const toggleBtn = document.querySelector('.toggle_btn')
+            const toggleBtnIcon = document.querySelector('.toggle_btn i')
+            const dropDownMenu = document.querySelector('.dropdown_menu')
+
+            toggleBtn.onclick = function () {
+                dropDownMenu.classList.toggle('open')
+                const isOpen = dropDownMenu.classList.contains('open')
+
+                toggleBtnIcon.classList = isOpen
+                    ? 'fa-solid fa-xmark'
+                    : 'fa-solid fa-bars'
+            }
+        </script>
+
+        <!--js script for scroll animation is from youtube video: https://www.youtube.com/watch?v=VplDlwLTR50&t=494s-->
+        <script>
+            window.addEventListener('scroll', reveal);
+
+            function reveal(){
+                var reveals = document.querySelectorAll('.reveal')
+
+                for(var i = 0; i < reveals.length; i++) {
+
+                    var windowheight = window.innerHeight;
+                    var revealtop = reveals[i].getBoundingClientRect().top;
+                    var revealpoint = 250;
+
+                    if ( revealtop < windowheight - revealpoint) {
+                        reveals[i].classList.add('active');
+                    }
+                    else{
+                        revelas[i].classList.remove('active');
+                    }
+                }
+            }
+        </script>
+
+        <div class="container">
+            <div class="project-div">
+            <h1 class="project-title">Analyzing HLA Sequences to Predict Organ Rejection and Find Targets for Precise Immunosuppression </h1>
+            <h2 class="sign" style="text-align: center;">~ Samhitha Bodangi</h2>
+            </div>
+        </div>
+
+        <div class="assign reveal">
+            <div class="assign-content left">
+                <h1 class="assign-title">Grant Proposal</h1>
+                <p class="assign-desc">The objective is to improve organ rejection prediction and medicine by creating 
+                    a model that can predict rejection by finding strong donor-derived 
+                    peptides that contain solvent-accessible mismatches. By focusing on peptide presentation, the most significant peptides can be 
+                    used as targets as they have the highest chance of immunogenicity. </p>
+
+                <p class="assign-desc">The work proposed will increase the accuracy of predicting rejection and provide precise 
+                    immunosuppressive targets to decrease the side effects of broad immunosuppressors. Further research is needed in this 
+                    field as current medications can severely deplete the health of the recipient. 
+                    Focusing on precise immunosuppression can lead to new therapies that keep both the organ and patient safe.</p>
+            </div>
+                <iframe src="Docs\Bodangi Grant Proposal 2023v3  (1).pdf" class="grant"></iframe>
+        </div>
+        
+        <div class="pics-whole">
+            <div class="pics">
+                <h1 class="prototype-head">Pictures of Server Code</h1>
+                <div class="reveal pics-div">
+                    <div class="pic-img">
+                        <img src="Images\netsurfp.png" class="prototype">
+                        <h2 class="prototype-head">Figure 1: NetSurfP Output</h2>
+                    </div>
+
+                    <div class="pic-img">
+                        <img src="Images\mhcPep.png" class="prototype">
+                        <h2 class="prototype-head">Figure 2: NetMHCIIpan Peptide Clusters</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="center">
+                <div style="width: 90vw;">
+                    <hr>
+                </div>
+            </div>
+
+            <div class="pics">
+                <h1 class="prototype-head">Pictures of Web Application</h1>
+                <div class="reveal pics-div">
+                    <div class="pic-img">
+                        <img src="Images\pipsaHome.png" class="prototype">
+                        <h2 class="prototype-head">Figure 3: PIPSA Home Page</h2>
+                    </div>
+
+                    <div class="pic-img">
+                        <img src="Images\predict.png" class="prototype">
+                        <h2 class="prototype-head">Figure 4: Sample Output from PIPSA</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="assign reveal">
+            <div class="assign-content">
+                <h1 class="pdf-title">Project Logbook</h1>
+                <iframe src="Docs\Bodangi, Samhitha - c2025 Project Logbook.pdf" class="assign-desc one pdf-sub"></iframe>
+            </div>
+
+            <div class="assign-content">
+                <h1 class="pdf-title">Project Notes</h1>
+                <iframe src="Docs\Bodangi, Samhitha - Project Notes.pdf" class="assign-desc one pdf-sub"></iframe>
+            </div>
+        </div>
+
+        <div class="center">
+            <div style="width: 90vw;">
+                <hr>
+            </div>
+        </div>
+
+        <div class="assign reveal">
+            <div class="assign-content">
+                <h1 class="pdf-title">Project Proposal</h1>
+                <iframe src="Docs\Bodangi, Samhitha - c2025 Project Proposals (2).pdf" class="assign-desc one pdf-sub"></iframe>
+            </div>
+
+            <div class="assign-content">
+                <h1 class="pdf-title">Project Thesis</h1>
+                <iframe src="Docs\thesis.pdf" class="assign-desc one pdf-sub"></iframe>
+            </div>
+        </div>
+
+        <!--footer is from previous coding project (linked in github)-->
+        <footer>
+            <p class="contact">Feel free to contact me at <a href="mailto:sbodangi@wpi.edu">sbodangi@wpi.edu</a></p>
+            <div class="promo">
+                <a href="https://www.linkedin.com/in/samhitha-bodangi-66a468261/" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="https://github.com/samhithabodangi" target="_blank"><i class="fa-brands fa-github"></i></a>
+            </div>
+        </footer>
+    </body>
+</html>
